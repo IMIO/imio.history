@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  History of a document opened from the byline. Version-independent:
-...            Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  imio_history.robot
 Test Setup  Open a manager browser
 Test Teardown  Close all browsers
