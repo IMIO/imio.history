@@ -4,6 +4,8 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Cleaned `setup.py`: added `python_requires` and removed the `ez_setup` exclusion.
+  [laulaz]
 - Removed Python 2 leftovers (coding headers, `object` base classes, `super` arguments) and used `plone.api` instead of `getToolByName`.
   [laulaz]
 - Removed dead code from `should_highlight_history_link`, that now returns `False` instead of `None`.

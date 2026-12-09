@@ -30,10 +30,11 @@ setup(
     author_email="dev@imio.be",
     url="http://pypi.python.org/pypi/imio.history",
     license="GPL",
-    packages=find_packages("src", exclude=["ez_setup"]),
+    packages=find_packages("src"),
     package_dir={"": "src"},
     include_package_data=True,
     zip_safe=False,
+    python_requires=">=3.10",
     install_requires=[
         "Plone",
         "setuptools",
