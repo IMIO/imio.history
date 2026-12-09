@@ -4,6 +4,8 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Fixed `MANIFEST.in` and removed the unused Plone 4 `versions.cfg`.
+  [laulaz]
 - Removed the `content` id from `content_history.pt`, duplicated in `@@contenthistorypopup`, and its useless `define-macro`.
   [laulaz]
 - Removed the Archetypes-only `_datachange_` rendering from `content_history.pt`.
