@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from imio.history.interfaces import IImioHistory
 from imio.history.testing import IntegrationTestCase
 from plone import api
@@ -11,7 +9,7 @@ class TestImioWFHistoryAdapter(IntegrationTestCase):
     """Test ImioWFHistoryAdapter."""
 
     def setUp(self):
-        super(TestImioWFHistoryAdapter, self).setUp()
+        super().setUp()
         doc = api.content.create(type="Document", id="doc", container=self.portal)
         self.doc = doc
 

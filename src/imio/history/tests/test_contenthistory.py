@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from imio import history as imio_history
 from imio.history.config import HISTORY_COMMENT_NOT_VIEWABLE
 from imio.history.testing import FunctionalTestCase
@@ -15,7 +13,7 @@ import transaction
 class TestContentHistory(FunctionalTestCase):
 
     def setUp(self):
-        super(TestContentHistory, self).setUp()
+        super().setUp()
         doc = api.content.create(type="Document", id="doc", container=self.portal)
         self.doc = doc
         transaction.commit()

@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from zope.interface import Interface
 from zope.publisher.interfaces.browser import IBrowserRequest
 
@@ -27,12 +25,10 @@ class IImioHistory(Interface):
         """This will make it possible to hide some comments."""
 
     def historyLastEventHasComments(self):
-        """Returns True if the last event of the object's history has a comment.
-        Ideally, this method should return a list of unicode so comparison
-        with comments is possible."""
+        """Returns True if the last event of the object's history has a comment."""
 
     def ignorableHistoryComments(self):
-        """Ignorable history comments, stored as utf-8."""
+        """Ignorable history comments, as str so comparison with comments is possible."""
 
 
 class IImioWfHistory(IImioHistory):

@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from DateTime import DateTime
 from imio import history as imio_history
 from imio.history.interfaces import IImioHistory

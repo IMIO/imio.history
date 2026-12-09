@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from AccessControl import allow_module
 
 

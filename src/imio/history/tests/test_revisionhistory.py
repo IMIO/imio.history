@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from imio import history as imio_history
 from imio.history.config import HISTORY_REVISION_NOT_VIEWABLE
 from imio.history.interfaces import IImioHistory
@@ -16,7 +14,7 @@ class TestImioRevisionHistoryAdapter(IntegrationTestCase):
     """Test ImioRevisionHistoryAdapter."""
 
     def setUp(self):
-        super(TestImioRevisionHistoryAdapter, self).setUp()
+        super().setUp()
         doc = api.content.create(type="Document", id="doc", container=self.portal)
         self.doc = doc
 

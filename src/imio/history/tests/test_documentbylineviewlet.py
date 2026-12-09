@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from DateTime import DateTime
 from imio.history.config import HISTORY_COMMENT_NOT_VIEWABLE
 from imio.history.interfaces import IImioHistory
@@ -15,7 +13,7 @@ import re
 class TestDocumentByLineViewlet(IntegrationTestCase):
 
     def setUp(self):
-        super(TestDocumentByLineViewlet, self).setUp()
+        super().setUp()
         api.content.create(type="Document", id="doc", container=self.portal)
         self.viewlet = self._viewlet()
         self.viewlet.render()

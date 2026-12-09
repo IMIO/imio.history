@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from DateTime import DateTime
 from imio.helpers.cache import get_current_user_id
 from imio.history.interfaces import IImioHistory

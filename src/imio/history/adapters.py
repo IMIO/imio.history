@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from Acquisition import aq_base
 from imio.history.config import DEFAULT_IGNORABLE_COMMENTS
 from imio.history.config import HISTORY_COMMENT_NOT_VIEWABLE
@@ -11,7 +9,7 @@ from plone.base.utils import safe_text
 from plone.memoize.instance import memoize
 
 
-class BaseImioHistoryAdapter(object):
+class BaseImioHistoryAdapter:
     """Base adapter for imio.history."""
 
     history_type = None

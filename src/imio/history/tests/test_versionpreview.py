@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from imio.history.testing import IntegrationTestCase
 from plone import api
 
