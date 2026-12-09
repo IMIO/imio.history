@@ -12,27 +12,21 @@ from plone.memoize.view import memoize
 from Products.CMFCore.utils import getToolByName
 from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
-from zope.component import getAdapter
 from zope.component import getAdapters
 from zope.component import getMultiAdapter
 from zope.i18n import translate
 
 
 def should_highlight_history_link(context, contenthistory):
-    """ """
-    adapter = getAdapter(context, IImioHistory, "workflow")
-    history_adapters = getAdapters((context,), IImioHistory)
-    highlight = False
-    for adapter_name, adapter in history_adapters:
+    """True if the last event of a handled history that highlights comments has a comment."""
+    for adapter_name, adapter in getAdapters((context,), IImioHistory):
         if (
             adapter.highlight_last_comment
             and adapter_name in contenthistory.histories_to_handle
+            and adapter.historyLastEventHasComments()
         ):
-            if adapter.historyLastEventHasComments():
-                highlight = True
-                break
-    if highlight:
-        return True
+            return True
+    return False
 
 
 class IHDocumentBylineViewlet(DocumentBylineViewlet, HistoryByLineView):

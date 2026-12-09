@@ -4,6 +4,8 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Removed dead code from `should_highlight_history_link`, that now returns `False` instead of `None`.
+  [laulaz]
 - Fixed `MANIFEST.in` and removed the unused Plone 4 `versions.cfg`.
   [laulaz]
 - Removed the `content` id from `content_history.pt`, duplicated in `@@contenthistorypopup`, and its useless `define-macro`.
