@@ -4,6 +4,8 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Removed the Archetypes-only `_datachange_` rendering from `content_history.pt`.
+  [laulaz]
 - Based the byline template on the Plone 6.2 one (creators badges without link, modification date always displayed, dates with the time, no more lock icon, contributors and rights).
   [laulaz]
 - Migrated to Plone 6.2 / Python 3, based on the work started by @duchenean and @laulaz on `plone6`.
