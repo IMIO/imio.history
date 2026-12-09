@@ -1,4 +1,4 @@
-<div id="content" define-macro="history" i18n:domain="plone"
+<div i18n:domain="plone"
      tal:condition="python: view.show_history()"
      tal:define="events python: view.getHistory();
                  showColors python: view.showColors();
