@@ -27,7 +27,6 @@ class PloneWithHistoryLayer(PloneWithPackageLayer):
         """Set up Zope."""
         # Load ZCML
         self.loadZCML(package=imio.history, name="testing.zcml")
-        zope.installProduct(app, "imio.history")
 
     def setUpPloneSite(self, portal):
         """Set up Plone."""
@@ -47,10 +46,6 @@ class PloneWithHistoryLayer(PloneWithPackageLayer):
         import transaction
 
         transaction.commit()
-
-    def tearDownZope(self, app):
-        """Tear down Zope."""
-        zope.uninstallProduct(app, "imio.history")
 
 
 FIXTURE = PloneWithHistoryLayer(name="FIXTURE")

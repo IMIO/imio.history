@@ -4,6 +4,8 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- No longer registered as a Zope 2 product (`five:registerPackage`), `allow_module` is still applied on import.
+  [laulaz]
 - Cleaned `setup.py`: added `python_requires` and removed the `ez_setup` exclusion.
   [laulaz]
 - Removed Python 2 leftovers (coding headers, `object` base classes, `super` arguments) and used `plone.api` instead of `getToolByName`.

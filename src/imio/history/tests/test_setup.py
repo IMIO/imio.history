@@ -1,3 +1,4 @@
+from AccessControl.ZopeGuards import guarded_import
 from imio.history.interfaces import IImioHistoryLayer
 from imio.history.testing import IntegrationTestCase
 from plone import api
@@ -29,6 +30,10 @@ class TestSetup(IntegrationTestCase):
         """Validate that our products GS profile has been run and the product installed."""
         installer = get_installer(self.portal, self.layer["request"])
         self.assertTrue(installer.is_product_installed("imio.history"))
+
+    def test_utils_importable_from_restricted_code(self):
+        """imio.history.utils may be imported in restricted python (allow_module)."""
+        guarded_import("imio.history.utils", fromlist=("getLastWFAction",))
 
     def test_default_profile(self):
         """Browser layer, CSS, and the imio byline instead of Plone's one."""
