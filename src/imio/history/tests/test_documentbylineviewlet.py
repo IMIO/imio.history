@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from DateTime import DateTime
 from imio.history.config import HISTORY_COMMENT_NOT_VIEWABLE
 from imio.history.interfaces import IImioHistory
 from imio.history.testing import IntegrationTestCase
@@ -29,7 +30,7 @@ class TestDocumentByLineViewlet(IntegrationTestCase):
     def test_render(self):
         """Author without link, History link to @@contenthistorypopup, highlighted after a comment."""
         html = self.viewlet.render()
-        self.assertIn('<span class="documentAuthor">', html)
+        self.assertIn('<span class="label-by-author">', html)
         self.assertNotIn("/author/", html)
         self.assertIn('<span class="contentHistory" id="content-history">', html)
         self.assertIn('href="http://nohost/plone/doc/@@contenthistorypopup"', html)
@@ -40,6 +41,17 @@ class TestDocumentByLineViewlet(IntegrationTestCase):
             '<span class="contentHistory highlight-history-link" id="content-history">',
             html,
         )
+
+    def test_modification_date_always_shown(self):
+        """Unlike Plone 6, the modification date is shown even if the effective date
+        is the same day, so the byline never ends with "by admin — — History"."""
+        doc = self.portal.doc
+        # published today, as content_status_modify does
+        doc.setEffectiveDate(DateTime())
+        self.assertEqual(doc.effective().Date(), doc.modified().Date())
+        html = self._viewlet().render()
+        self.assertIn('class="documentModified"', html)
+        self.assertIn("last modified", html)
 
     def test_history_link_viewable_without_modify_permission(self):
         """A Reviewer may access previous versions but not modify a published document:
