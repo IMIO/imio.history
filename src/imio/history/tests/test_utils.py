@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from DateTime import DateTime
 from imio import history as imio_history
 from imio.history.interfaces import IImioHistory
@@ -14,7 +12,7 @@ from imio.history.utils import getLastWFAction
 from imio.history.utils import getPreviousEvent
 from plone import api
 from plone.memoize.instance import Memojito
-from Products.Five import zcml
+from Zope2.App import zcml
 from zope.component import getAdapter
 
 

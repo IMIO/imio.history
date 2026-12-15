@@ -4,6 +4,9 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Added unit tests (byline viewlet, history views, setup and uninstall) and
+  robot tests.
+  [duchenean, laulaz, chris-adam]
 - Based the byline viewlet on the Plone 6.2 one (creators badges without link,
   modification date always displayed with the time, no more lock icon,
   contributors and rights); the History link opens `@@contenthistorypopup` in

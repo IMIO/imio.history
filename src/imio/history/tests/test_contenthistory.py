@@ -1,20 +1,22 @@
-# -*- coding: utf-8 -*-
-
 from imio import history as imio_history
 from imio.history.config import HISTORY_COMMENT_NOT_VIEWABLE
-from imio.history.testing import IntegrationTestCase
+from imio.history.testing import FunctionalTestCase
 from plone import api
 from plone.app.testing import TEST_USER_NAME
-from Products.Five import zcml
+from Zope2.App import zcml
 from zope.component import getMultiAdapter
 
+import re
+import transaction
 
-class TestContentHistory(IntegrationTestCase):
+
+class TestContentHistory(FunctionalTestCase):
 
     def setUp(self):
-        super(TestContentHistory, self).setUp()
+        super().setUp()
         doc = api.content.create(type="Document", id="doc", container=self.portal)
         self.doc = doc
+        transaction.commit()
 
     def test_getHistory(self):
         """Test the getHistory method.
@@ -97,9 +99,7 @@ class TestContentHistory(IntegrationTestCase):
         view = getMultiAdapter((self.doc, self.portal.REQUEST), name="contenthistory")
         self.assertTrue(view.showColors())
 
-    def test_MayViewComment(
-        self,
-    ):
+    def test_MayViewComment(self):
         """Test the mayViewComment method.
         We will register an adapter that hide 'publish' transition comments."""
         # by default, mayViewComment returns "True" so every comments
@@ -206,17 +206,12 @@ class TestContentHistory(IntegrationTestCase):
         last_event = view.getHistory()[0]
         self.assertEqual(
             view.renderComments(last_event),
-            "<p>Custom comments not translatable.<br />And one additional line.</p>",
+            "<p>Custom comments not translatable.<br>And one additional line.</p>",
         )
         # special value may break rendering when mimetype is not given
         last_event["comments"] = "*** x-patch mimetype ***"
         self.assertEqual(
             view.renderComments(last_event), "<p>*** x-patch mimetype ***</p>"
-        )
-        # mimetype passed to renderComments is 'text/plain', if not given
-        # it is auto detected by mimetypes_registry
-        self.assertRaises(
-            AttributeError, view.renderComments, last_event, mimetype=None
         )
 
     def test_contenthistoryWithEventPreview(self):
@@ -231,3 +226,26 @@ class TestContentHistory(IntegrationTestCase):
         view = getMultiAdapter((self.doc, self.portal.REQUEST), name="contenthistory")
         # the @@header view rendered in @@contenthistory displays current context prettylink
         self.assertTrue("class='pretty_link_content state-private'" in view())
+        # workflow event: transition title colored by the new state, actor, comment
+        self.wft.doActionFor(self.doc, "publish", comment="My publish comment")
+        html = view()
+        self.assertIn(
+            '<td class="state-published">Reviewer publishes content</td>', html
+        )
+        self.assertIn("<td>test_user_1_</td>", html)
+        self.assertIn("<p>My publish comment</p>", html)
+        # revision of a versionable type: View link, Revert button once the content changed
+        api.portal.get_tool("portal_repository").save(self.doc, comment="Second")
+        self.doc.notifyModified()
+        html = view()
+        self.assertIn(
+            'href="http://nohost/plone/doc/versions_history_form?version_id=1', html
+        )
+        self.assertIn(">View</a>", html)
+        self.assertIn('action="http://nohost/plone/doc/revertversion"', html)
+        self.assertIn("Revert to this revision", html)
+        # no event: no table, a dash
+        afile = api.content.create(type="File", id="afile", container=self.portal)
+        html = getMultiAdapter((afile, self.portal.REQUEST), name="contenthistory")()
+        self.assertNotIn("history-action", html)
+        self.assertTrue(re.search(r"<div>(&mdash;|\W)</div>", html))

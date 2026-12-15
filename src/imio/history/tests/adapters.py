@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from imio.history.adapters import ImioRevisionHistoryAdapter
 from imio.history.adapters import ImioWfHistoryAdapter
 from imio.history.browser.views import IHContentHistoryView

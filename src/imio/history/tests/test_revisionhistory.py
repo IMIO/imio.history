@@ -1,21 +1,20 @@
-# -*- coding: utf-8 -*-
-
 from imio import history as imio_history
 from imio.history.config import HISTORY_REVISION_NOT_VIEWABLE
 from imio.history.interfaces import IImioHistory
 from imio.history.testing import IntegrationTestCase
 from plone import api
 from plone.app.testing import TEST_USER_NAME
-from Products.Five import zcml
+from Zope2.App import zcml
 from zope.component import getAdapter
 from zope.component import getMultiAdapter
+from zope.i18n import translate
 
 
 class TestImioRevisionHistoryAdapter(IntegrationTestCase):
     """Test ImioRevisionHistoryAdapter."""
 
     def setUp(self):
-        super(TestImioRevisionHistoryAdapter, self).setUp()
+        super().setUp()
         doc = api.content.create(type="Document", id="doc", container=self.portal)
         self.doc = doc
 
@@ -27,9 +26,7 @@ class TestImioRevisionHistoryAdapter(IntegrationTestCase):
         self.assertEqual(history[0]["actor"], TEST_USER_NAME)
         self.assertEqual(history[0]["action"], "Edited")
 
-    def test_MayViewVersionComment(
-        self,
-    ):
+    def test_MayViewVersionComment(self):
         """Test the mayViewComment method.
         We will register an adapter that test when it is overrided."""
         # by default, mayViewComment returns "True" so every revisions
@@ -39,10 +36,10 @@ class TestImioRevisionHistoryAdapter(IntegrationTestCase):
         history = view.getHistory()
         # as versioning is active for documents, a revision is already available
         pr = self.portal.portal_repository
-        self.assertTrue(self.doc.meta_type in pr.getVersionableContentTypes())
+        self.assertTrue(self.doc.portal_type in pr.getVersionableContentTypes())
         lastEvent = history[0]
         self.assertEqual(lastEvent["action"], "Edited")
-        self.assertEqual(lastEvent["comments"], "Initial revision")
+        self.assertEqual(translate(lastEvent["comments"]), "Initial version")
         self.assertTrue(view.versionIsViewable(lastEvent))
 
         # now register an adapter that will do 'Initial revision' comment not visible
@@ -59,6 +56,6 @@ class TestImioRevisionHistoryAdapter(IntegrationTestCase):
         history = view.getHistory(checkMayViewComment=False)
         lastEvent = history[0]
         self.assertEqual(lastEvent["action"], "Edited")
-        self.assertEqual(lastEvent["comments"], "Initial revision")
+        self.assertEqual(translate(lastEvent["comments"]), "Initial version")
         # cleanUp zmcl.load_config because it impact other tests
         zcml.cleanUp()
