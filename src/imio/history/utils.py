@@ -1,11 +1,9 @@
-# -*- coding: utf-8 -*-
-
 from DateTime import DateTime
 from imio.helpers.cache import get_current_user_id
 from imio.history.interfaces import IImioHistory
 from persistent.list import PersistentList
 from plone import api
-from Products.CMFPlone.utils import base_hasattr
+from plone.base.utils import base_hasattr
 from zope.component import getAdapter
 
 
@@ -84,7 +82,7 @@ def getLastAction(
         i = len(history) - 1
         while i >= 0:
             event = history[i]
-            if isinstance(action, basestring):
+            if isinstance(action, str):
                 condition = event["action"] == action
             elif action is None:
                 condition = event["action"] is None

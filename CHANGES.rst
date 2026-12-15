@@ -4,6 +4,10 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Ported the code to Python 3 and Plone 6.2: `plone.base` instead of
+  `Products.CMFPlone.utils`, `plone.api` instead of `getToolByName`, no more
+  Python 2 leftovers.
+  [duchenean, laulaz, chris-adam]
 - Registered the CSS as a Plone 6 bundle, hid the Plone 6 byline viewlet
   (`plone.documentbyline`) and added an uninstall profile. No longer
   registered as a Zope 2 product (`five:registerPackage`), `allow_module` is
