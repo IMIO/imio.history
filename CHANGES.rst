@@ -1,11 +1,17 @@
 Changelog
 =========
 
-1.38 (unreleased)
------------------
+2.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
-
+- Moved the buildout (scripts-buildout layout: `Makefile`, `base.cfg`,
+  `test-6.2.cfg`) and the GitHub Actions (Ubuntu 26.04) to Plone 6.2 and
+  Python 3.10 to 3.13; dropped Plone 4.3 and Python 2.7 support. Version 2.x
+  is for Plone 6.2, 1.x stays for Plone 4. Cleaned `setup.py`
+  (`python_requires`, missing `imio.helpers` dependency, `pkgutil` namespace),
+  fixed `MANIFEST.in`, updated the README badges and used git instead of svn
+  in `mk_sync_locales.sh`.
+  [duchenean, laulaz, chris-adam]
 
 1.37 (2026-03-13)
 -----------------

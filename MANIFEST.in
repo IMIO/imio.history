@@ -1,17 +1,14 @@
-include *.txt
-include .isort.cfg
-include ci.cfg
-include *.py
+include base.cfg checkouts.cfg gha.cfg test-*.cfg
 include *.rst
+include requirements-*.txt
 include .coveragerc
-include .travis.yml
-include buildout.cfg
-include travis.cfg
-include versions.cfg
+include .isort.cfg
+include Makefile
 recursive-include src *.css
 recursive-include src *.po
 recursive-include src *.pot
 recursive-include src *.pt
+recursive-include src *.robot
 recursive-include src *.sh
 recursive-include src *.xml
 recursive-include src *.zcml

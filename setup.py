@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-"""Installer for the imio.actionspanel package."""
+"""Installer for the imio.history package."""
 
 from setuptools import find_packages
 from setuptools import setup
@@ -13,7 +12,7 @@ long_description = (
 
 setup(
     name="imio.history",
-    version="1.38.dev0",
+    version="2.0.0.dev0",
     description="Imio history",
     long_description=long_description,
     # Get more from http://pypi.python.org/pypi?%3Aaction=list_classifiers
@@ -21,27 +20,29 @@ setup(
         "Development Status :: 6 - Mature",
         "Environment :: Web Environment",
         "Framework :: Plone",
-        "Framework :: Plone :: 4.3",
+        "Framework :: Plone :: 6.2",
         "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
         "Programming Language :: Python",
-        "Programming Language :: Python :: 2.7",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
     ],
     keywords="Python Plone",
     author="IMIO",
     author_email="dev@imio.be",
     url="http://pypi.python.org/pypi/imio.history",
     license="GPL",
-    packages=find_packages("src", exclude=["ez_setup"]),
-    namespace_packages=[
-        "imio",
-    ],
+    packages=find_packages("src"),
     package_dir={"": "src"},
     include_package_data=True,
     zip_safe=False,
+    python_requires=">=3.10",
     install_requires=[
         "Plone",
         "setuptools",
-        "plone.api<2.0.0",
+        "plone.api",
+        "imio.helpers",
         "imio.prettylink",
     ],
     extras_require={
