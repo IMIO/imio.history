@@ -4,6 +4,12 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Registered the CSS as a Plone 6 bundle, hid the Plone 6 byline viewlet
+  (`plone.documentbyline`) and added an uninstall profile. No longer
+  registered as a Zope 2 product (`five:registerPackage`), `allow_module` is
+  still applied on import. The default profile version goes from 1.0dev to
+  1000.
+  [duchenean, laulaz, chris-adam]
 - Moved the buildout (scripts-buildout layout: `Makefile`, `base.cfg`,
   `test-6.2.cfg`) and the GitHub Actions (Ubuntu 26.04) to Plone 6.2 and
   Python 3.10 to 3.13; dropped Plone 4.3 and Python 2.7 support. Version 2.x
