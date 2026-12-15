@@ -1,40 +1,32 @@
-# -*- coding: utf-8 -*-
-
 from imio.history.config import HISTORY_REVISION_NOT_VIEWABLE
 from imio.history.interfaces import IImioHistory
 from imio.prettylink.interfaces import IPrettyLink
 from plone import api
 from plone.app.layout.viewlets.content import ContentHistoryView
 from plone.app.layout.viewlets.content import DocumentBylineViewlet
+from plone.app.layout.viewlets.content import HistoryByLineView
+from plone.base.utils import safe_text
 from plone.memoize.view import memoize
-from Products.CMFCore.utils import getToolByName
-from Products.CMFPlone.utils import safe_unicode
 from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
-from zope.component import getAdapter
 from zope.component import getAdapters
 from zope.component import getMultiAdapter
 from zope.i18n import translate
 
 
 def should_highlight_history_link(context, contenthistory):
-    """ """
-    adapter = getAdapter(context, IImioHistory, "workflow")
-    history_adapters = getAdapters((context,), IImioHistory)
-    highlight = False
-    for adapter_name, adapter in history_adapters:
+    """True if the last event of a handled history that highlights comments has a comment."""
+    for adapter_name, adapter in getAdapters((context,), IImioHistory):
         if (
             adapter.highlight_last_comment
             and adapter_name in contenthistory.histories_to_handle
+            and adapter.historyLastEventHasComments()
         ):
-            if adapter.historyLastEventHasComments():
-                highlight = True
-                break
-    if highlight:
-        return True
+            return True
+    return False
 
 
-class IHDocumentBylineViewlet(DocumentBylineViewlet):
+class IHDocumentBylineViewlet(DocumentBylineViewlet, HistoryByLineView):
     """Overrides the DocumentBylineViewlet."""
 
     index = ViewPageTemplateFile("templates/document_byline.pt")
@@ -43,11 +35,11 @@ class IHDocumentBylineViewlet(DocumentBylineViewlet):
         self.contenthistory = getMultiAdapter(
             (self.context, self.request), name="contenthistory"
         )
-        return super(IHDocumentBylineViewlet, self).render()
+        return super().render()
 
     def show_history(self):
         """Rely on contenthistory.show_history."""
-        if super(IHDocumentBylineViewlet, self).show_history():
+        if super().show_history():
             return self.contenthistory.show_history()
 
     def highlight_history_link(self):
@@ -116,7 +108,7 @@ class IHContentHistoryView(ContentHistoryView):
         mapping.update(self._extra_render_comments_mapping(event))
         # try to translate comments before it is turned into text/html
         return translate(
-            safe_unicode(event["comments"]),
+            safe_text(event["comments"]),
             mapping=mapping,
             domain="imio.history",
             context=self.request,
@@ -141,7 +133,7 @@ class IHContentHistoryView(ContentHistoryView):
         """
         Return currently used workflow.
         """
-        wfTool = getToolByName(self.context, "portal_workflow")
+        wfTool = api.portal.get_tool("portal_workflow")
         workflows = wfTool.getWorkflowsFor(self.context)
         return workflows and workflows[0] or None
 
@@ -169,7 +161,7 @@ class IHContentHistoryView(ContentHistoryView):
 
     def showRevisionInfos(self):
         """Return True if the type of the context is versioned."""
-        pr = getToolByName(self.context, "portal_repository")
+        pr = api.portal.get_tool("portal_repository")
         if self.context.portal_type in pr.getVersionableContentTypes():
             return True
         else:
@@ -198,14 +190,14 @@ class VersionPreviewView(BrowserView):
 
     def __init__(self, context, request):
         """ """
-        super(VersionPreviewView, self).__init__(context, request)
-        self.portal = getToolByName(self.context, "portal_url").getPortalObject()
+        super().__init__(context, request)
+        self.portal = api.portal.get()
         self.portal_url = self.portal.absolute_url()
 
     def __call__(self, version_id):
-        pr = getToolByName(self.context, "portal_repository")
+        pr = api.portal.get_tool("portal_repository")
         self.versioned_object = pr.retrieve(self.context, version_id).object
-        return super(VersionPreviewView, self).__call__()
+        return super().__call__()
 
 
 class EventPreviewView(BrowserView):
@@ -213,8 +205,8 @@ class EventPreviewView(BrowserView):
 
     def __init__(self, context, request):
         """ """
-        super(EventPreviewView, self).__init__(context, request)
-        self.portal = getToolByName(self.context, "portal_url").getPortalObject()
+        super().__init__(context, request)
+        self.portal = api.portal.get()
         self.portal_url = self.portal.absolute_url()
 
     def may_view_historized_data(self):
@@ -223,7 +215,7 @@ class EventPreviewView(BrowserView):
 
     def __call__(self, event):
         self.event = event
-        return super(EventPreviewView, self).__call__(event)
+        return super().__call__(event)
 
 
 class HeaderView(BrowserView):

@@ -1,94 +1,72 @@
-<div class="documentByLine"
-     id="plone-document-byline"
-     i18n:domain="plone"
-     tal:condition="python: view.show()"
-     tal:define="show_history python: view.show_history()">
-  <span id="lock-icon"
-        tal:define="lock_icon view/locked_icon"
-        tal:condition="python:lock_icon">
-      <img tal:replace="structure lock_icon" />
-  </span>
-
-  <tal:creator tal:define="creator_short_form python: view.creator();"
-               tal:condition="python: creator_short_form and show_history">
-  <tal:name tal:define="creator_long_form string:?author=${creator_short_form};
-                        creator_is_openid python:'/' in creator_short_form;
-                        creator_id python:(creator_short_form, creator_long_form)[creator_is_openid];">
-    <span class="documentAuthor">
-      <tal:i18n i18n:translate="label_by_author">
-      by
-      <tal:comment replace="nothing">XXX change by imio.history, hide link to author, use a <span> instead
-      <!--a href="#"
-         tal:attributes="href string:${context/@@plone_portal_state/navigation_root_url}/author/${creator_id}"
-         tal:content="view/authorname"
-         tal:omit-tag="python:view.author() is None"
-         i18n:name="author">Roland Barthes</a-->
-      </tal:comment>
-      <span i18n:name="author"
-            tal:content="view/authorname"
-            tal:omit-tag="python:view.author() is None">Author name</span>
-      </tal:i18n>
-         —
+<section id="section-byline"
+         tal:condition="view/show"
+         tal:define="
+           show_history python: view.show_history();
+         "
+         i18n:domain="plone"
+>
+  <tal:comment replace="nothing">XXX change by imio.history, do not display creators if show_history is False as creator is part of the history</tal:comment>
+  <tal:creators tal:define="
+                  creator_ids here/creators;
+                "
+                tal:condition="python:creator_ids and view.show_about() and show_history"
+  >
+    <span class="label-by-author">
+      <tal:i18n i18n:translate="">by</tal:i18n>
+      <tal:comment replace="nothing">XXX change by imio.history, hide link to author, use a <span> instead</tal:comment>
+      <tal:for repeat="user_id creator_ids">
+        <span class="badge rounded-pill bg-light text-dark fw-normal fs-6"
+              tal:content="python:view.get_fullname(user_id)"
+        >Author name</span>
+      </tal:for>
+    &mdash;
     </span>
-  </tal:name>
-  </tal:creator>
+  </tal:creators>
 
-  <tal:dates define="published view/pub_date;
-                     modified context/ModificationDate">
-  <span class="documentPublished"
-        tal:condition="published">
-    <span i18n:translate="box_published">
-      published
+  <tal:comment replace="nothing">XXX change by imio.history, display the time with the dates (long_format) and always display the modification date</tal:comment>
+  <tal:dates define="
+               published view/pub_date;
+               modified context/ModificationDate;
+               toLocalizedTime nocall:here/@@plone/toLocalizedTime;
+             ">
+    <span class="documentPublished"
+          tal:condition="published"
+    >
+      <span i18n:translate="box_published">published</span>
+      <span tal:content="python:toLocalizedTime(published, long_format=True)">Published</span>
+      <tal:sep condition="modified">,</tal:sep>
     </span>
-    <span tal:replace="python:view.toLocalizedTime(published,long_format=1)">
-      August 16, 2001 at 23:35:59
-    </span><tal:sep condition="modified">,</tal:sep>
-  </span>
 
-  <span class="documentModified"
-        tal:condition="modified">
-    <span i18n:translate="box_last_modified">
+    <span class="documentModified"
+          tal:condition="modified"
+    >
+      <span i18n:translate="box_last_modified">
       last modified
+      </span>
+      <span tal:content="python:toLocalizedTime(modified, long_format=True)">
+      Modified
+      </span>
     </span>
-    <span tal:replace="python:view.toLocalizedTime(modified,long_format=1)">
-      August 16, 2001 at 23:35:59
-    </span>
-  </span>
   </tal:dates>
 
   <tal:expired tal:condition="view/isExpired">
-    —
+    &mdash;
     <span class="state-expired"
-          i18n:translate="time_expired">expired</span>
+          i18n:translate="time_expired"
+    >expired</span>
   </tal:expired>
 
   <tal:comment replace="nothing">XXX change by imio.history, add a specific class to highlight link to history if last event of history has comments</tal:comment>
-  <span tal:attributes="class python: view.highlight_history_link() and 'contentHistory highlight-history-link' or 'contentHistory'"
-        class="contentHistory" id="content-history"
-        tal:condition="show_history">
-    —
-    <a href="#"
-       tal:attributes="href string:${here/absolute_url}/@@historyview"
+  <span class="contentHistory"
+        id="content-history"
+        tal:condition="show_history"
+        tal:attributes="class python: view.highlight_history_link() and 'contentHistory highlight-history-link' or 'contentHistory'">
+    &mdash;
+    <tal:comment replace="nothing">XXX change by imio.history, @@contenthistorypopup in a modal (@@historyview needs Modify portal content)</tal:comment>
+    <a class="pat-plone-modal"
+       href="${context/absolute_url}/@@contenthistorypopup"
+       data-pat-plone-modal='{"titleSelector": "h3:first", "modalSizeClass": "modal-xl", "loadLinksWithinModal": false}'
        i18n:translate="label_history">History</a>
   </span>
 
-  <div class="documentContributors"
-       tal:define="contributors context/Contributors"
-       tal:condition="contributors"
-       i18n:translate="text_contributors">
-    Contributors:
-    <span i18n:name="name"
-          tal:omit-tag=""
-          tal:content="python: ', '.join(contributors)">
-      Mary
-    </span>
-  </div>
-
-  <tal:rights tal:define="rights context/Rights"
-              tal:condition="rights">
-    <div tal:replace="rights">
-      Copyleft NiceCorp Inc.
-    </div>
-  </tal:rights>
-
-</div>
+</section>

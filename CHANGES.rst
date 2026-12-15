@@ -4,6 +4,15 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Based the byline viewlet on the Plone 6.2 one (creators badges without link,
+  modification date always displayed with the time, no more lock icon,
+  contributors and rights); the History link opens `@@contenthistorypopup` in
+  a modal and no longer needs the Modify portal content permission. Ported
+  `content_history.pt` to Bootstrap 5 and the Plone icons, and removed its
+  Archetypes-only `_datachange_` rendering and the `content` id duplicated in
+  `@@contenthistorypopup`. `should_highlight_history_link` now returns `False`
+  instead of `None`.
+  [duchenean, laulaz, chris-adam]
 - Ported the code to Python 3 and Plone 6.2: `plone.base` instead of
   `Products.CMFPlone.utils`, `plone.api` instead of `getToolByName`, no more
   Python 2 leftovers.
