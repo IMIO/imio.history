@@ -8,6 +8,8 @@ Library  Remote  ${PLONE_URL}/RobotRemote
 
 *** Variables ***
 ${MODAL}  css=.modal-dialog
+# loading spinner of pat-plone-modal
+${SPINNER}  css=.spinner-border
 ${ERROR_PAGE_TEXT}  there seems to be an error
 ${NOT_FOUND_TEXT}  This page does not seem to exist
 
@@ -69,6 +71,29 @@ Cancel the modal
 
 The modal is closed
     Wait until page does not contain element  ${MODAL}
+
+Click inside the modal
+    [Documentation]  On an element of the modal that is neither a link nor a button
+    [Arguments]  ${selector}
+    Click element  ${MODAL} ${selector}
+
+Click outside the modal
+    [Documentation]  On the darkened page around the dialog (.modal covers the page)
+    Execute javascript  document.querySelector('.modal').click()
+
+The modal stays open
+    Run keyword and expect error  *
+    ...  Wait until page does not contain element  ${MODAL}  timeout=1s
+
+The spinner is shown
+    Element should be visible  ${SPINNER}
+
+The spinner is hidden
+    Element should not be visible  ${SPINNER}
+
+The browser restores the page from its back-forward cache
+    [Documentation]  pageshow event of a restored page, simulated: WebDriver doesn't use the cache
+    Execute javascript  window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))
 
 The status message contains
     [Arguments]  ${text}

@@ -4,6 +4,21 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- The history modal behaves like the Plone 4 overlay again. With
+  ``loadLinksWithinModal: false``, mockup's ``pat-plone-modal`` closed it on
+  any click inside and cancelled that click, so the "Revert to this revision"
+  button did nothing. ``imiohistory.js`` stops those clicks at the modal, and a
+  click outside still closes it. This works around a mockup bug fixed in
+  https://github.com/plone/mockup/pull/1677; remove the workaround once the
+  Plone release in use includes that fix.
+  The spinner also no longer turns forever when going back to the page after
+  following one of the history's links (Firefox back-forward cache).
+  [chris-adam]
+- `@@contenthistory` needs the View permission instead of being public, as
+  Plone's one: anonymous users could read the history of private content with
+  its URL. As a view, it is no longer published by URL, it is rendered in
+  `@@contenthistorypopup`.
+  [chris-adam]
 - Added unit tests (byline viewlet, history views, setup and uninstall) and
   robot tests.
   [duchenean, laulaz, chris-adam]

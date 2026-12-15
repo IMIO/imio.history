@@ -19,7 +19,7 @@
         name="contenthistory"
         class=".tests.adapters.TestingIHContentHistoryView"
         layer="imio.history.interfaces.IImioHistoryLayer"
-        permission="zope.Public" />
+        permission="zope2.View" />
 
 
 </configure>

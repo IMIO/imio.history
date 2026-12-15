@@ -5,6 +5,7 @@
            interface="plone.base.interfaces.IBundleRegistry">
     <value key="enabled">True</value>
     <value key="csscompilation">++resource++imio.history/imiohistory.css</value>
+    <value key="jscompilation">++resource++imio.history/imiohistory.js</value>
     <value key="load_async">False</value>
     <value key="load_defer">False</value>
   </records>

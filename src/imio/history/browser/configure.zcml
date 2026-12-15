@@ -15,7 +15,7 @@
         name="contenthistory"
         class=".views.IHContentHistoryView"
         layer="imio.history.interfaces.IImioHistoryLayer"
-        permission="zope.Public" />
+        permission="zope2.View" />
 
     <browser:page
         for="OFS.interfaces.IItem"

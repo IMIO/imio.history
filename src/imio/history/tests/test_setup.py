@@ -9,6 +9,7 @@ from zope.component import getUtility
 
 
 CSS_ID = "++resource++imio.history/imiohistory.css"
+JS_ID = "++resource++imio.history/imiohistory.js"
 # Plone's byline viewlet, hidden by the default profile
 PLONE_BYLINE = "plone.documentbyline"
 
@@ -36,10 +37,11 @@ class TestSetup(IntegrationTestCase):
         guarded_import("imio.history.utils", fromlist=("getLastWFAction",))
 
     def test_default_profile(self):
-        """Browser layer, CSS, and the imio byline instead of Plone's one."""
+        """Browser layer, CSS and JS, and the imio byline instead of Plone's one."""
         self.assertIn(IImioHistoryLayer, registered_layers())
         registry = getUtility(IRegistry)
         self.assertEqual(registry["plone.bundles/imio-history.csscompilation"], CSS_ID)
+        self.assertEqual(registry["plone.bundles/imio-history.jscompilation"], JS_ID)
         self.assertTrue(registry["plone.bundles/imio-history.enabled"])
         self.assertEqual(self._byline_viewlets(), ["imio.history.documentbyline"])
 

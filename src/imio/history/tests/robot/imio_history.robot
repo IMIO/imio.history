@@ -49,6 +49,17 @@ The history shows the revision
     Page should contain element
     ...  xpath=${row}//form[contains(@action, "/revertversion")]//*[@value="Revert to this revision" or normalize-space()="Revert to this revision"]
 
+Revert to the revision
+    [Documentation]  "Revert to this revision" button of the revision row
+    [Arguments]  ${version_id}
+    Click button
+    ...  xpath=${HISTORY_TABLE}//form[contains(@action, "/revertversion") and .//input[@name="version_id" and @value="${version_id}"]]//button
+
+Click a revision link without leaving the page
+    [Documentation]  View link of the first revision, pointing to the page itself (#)
+    Execute javascript  document.querySelector('.modal .historyLinks a').setAttribute('href', '#')
+    Click element  css=.modal .historyLinks a
+
 History link style
     [Documentation]  Computed color and font weight of the History link
     ${style}=  Execute javascript

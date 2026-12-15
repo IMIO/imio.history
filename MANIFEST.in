@@ -5,6 +5,7 @@ include .coveragerc
 include .isort.cfg
 include Makefile
 recursive-include src *.css
+recursive-include src *.js
 recursive-include src *.po
 recursive-include src *.pot
 recursive-include src *.pt

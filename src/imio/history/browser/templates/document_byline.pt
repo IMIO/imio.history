@@ -62,10 +62,11 @@
         tal:condition="show_history"
         tal:attributes="class python: view.highlight_history_link() and 'contentHistory highlight-history-link' or 'contentHistory'">
     &mdash;
-    <tal:comment replace="nothing">XXX change by imio.history, @@contenthistorypopup in a modal (@@historyview needs Modify portal content)</tal:comment>
+    <tal:comment replace="nothing">XXX change by imio.history, @@contenthistorypopup in a modal (@@historyview needs Modify portal content),
+      its links open in the page, imioHistoryModalRendered (imiohistory.js) keeps it open on a click inside</tal:comment>
     <a class="pat-plone-modal"
        href="${context/absolute_url}/@@contenthistorypopup"
-       data-pat-plone-modal='{"titleSelector": "h3:first", "modalSizeClass": "modal-xl", "loadLinksWithinModal": false}'
+       data-pat-plone-modal='{"titleSelector": "h3:first", "modalSizeClass": "modal-xl", "loadLinksWithinModal": false, "onRender": "imioHistoryModalRendered"}'
        i18n:translate="label_history">History</a>
   </span>
 
