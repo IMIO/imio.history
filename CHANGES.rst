@@ -1,11 +1,54 @@
 Changelog
 =========
 
-1.38 (unreleased)
------------------
+2.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
-
+- The history modal behaves like the Plone 4 overlay again. With
+  ``loadLinksWithinModal: false``, mockup's ``pat-plone-modal`` closed it on
+  any click inside and cancelled that click, so the "Revert to this revision"
+  button did nothing. ``imiohistory.js`` stops those clicks at the modal, and a
+  click outside still closes it. This works around a mockup bug fixed in
+  https://github.com/plone/mockup/pull/1677; remove the workaround once the
+  Plone release in use includes that fix.
+  The spinner also no longer turns forever when going back to the page after
+  following one of the history's links (Firefox back-forward cache).
+  [chris-adam]
+- `@@contenthistory` needs the View permission instead of being public, as
+  Plone's one: anonymous users could read the history of private content with
+  its URL. As a view, it is no longer published by URL, it is rendered in
+  `@@contenthistorypopup`.
+  [chris-adam]
+- Added unit tests (byline viewlet, history views, setup and uninstall) and
+  robot tests.
+  [duchenean, laulaz, chris-adam]
+- Based the byline viewlet on the Plone 6.2 one (creators badges without link,
+  modification date always displayed with the time, no more lock icon,
+  contributors and rights); the History link opens `@@contenthistorypopup` in
+  a modal and no longer needs the Modify portal content permission. Ported
+  `content_history.pt` to Bootstrap 5 and the Plone icons, and removed its
+  Archetypes-only `_datachange_` rendering and the `content` id duplicated in
+  `@@contenthistorypopup`. `should_highlight_history_link` now returns `False`
+  instead of `None`.
+  [duchenean, laulaz, chris-adam]
+- Ported the code to Python 3 and Plone 6.2: `plone.base` instead of
+  `Products.CMFPlone.utils`, `plone.api` instead of `getToolByName`, no more
+  Python 2 leftovers.
+  [duchenean, laulaz, chris-adam]
+- Registered the CSS as a Plone 6 bundle, hid the Plone 6 byline viewlet
+  (`plone.documentbyline`) and added an uninstall profile. No longer
+  registered as a Zope 2 product (`five:registerPackage`), `allow_module` is
+  still applied on import. The default profile version goes from 1.0dev to
+  1000.
+  [duchenean, laulaz, chris-adam]
+- Moved the buildout (scripts-buildout layout: `Makefile`, `base.cfg`,
+  `test-6.2.cfg`) and the GitHub Actions (Ubuntu 26.04) to Plone 6.2 and
+  Python 3.10 to 3.13; dropped Plone 4.3 and Python 2.7 support. Version 2.x
+  is for Plone 6.2, 1.x stays for Plone 4. Cleaned `setup.py`
+  (`python_requires`, missing `imio.helpers` dependency, `pkgutil` namespace),
+  fixed `MANIFEST.in`, updated the README badges and used git instead of svn
+  in `mk_sync_locales.sh`.
+  [duchenean, laulaz, chris-adam]
 
 1.37 (2026-03-13)
 -----------------
