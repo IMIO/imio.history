@@ -22,6 +22,8 @@ Log in with the login form
     Go to  ${PLONE_URL}/login
     Input text  css=#__ac_name  ${username}
     Input password  css=#__ac_password  ${password}
+    # pat-validation disables the button while the required fields are being filled
+    Wait until page contains element  css=#buttons-login:not(.disabled)
     Click button  css=#buttons-login
     Wait until page contains element  css=#personaltools-menulink
 
